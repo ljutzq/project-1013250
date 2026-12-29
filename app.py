@@ -1,4 +1,3 @@
-from multiprocessing.dummy import connection
 import sqlite3
 from flask import Flask, render_template, request 
 from helpers import linear_search, generate_reference, valid_name
@@ -12,6 +11,7 @@ def index():
     connection = sqlite3.connect("cinema.db")
     connection.row_factory = sqlite3.Row
 
+    # show 3 random movies on the homepage
     movies = connection.execute(
         "SELECT * FROM movies ORDER BY RANDOM() LIMIT 3"
     ).fetchall()
@@ -31,6 +31,7 @@ def bookings():
         connection = sqlite3.connect("cinema.db")
         connection.row_factory = sqlite3.Row
 
+        # get booking details using the booking reference
         results = connection.execute("""
             SELECT bookings.customer_name, movies.title,
                    shows.show_date, shows.show_time,
@@ -60,6 +61,7 @@ def movies():
 
     query = request.args.get("search", "").strip()
 
+    # search movies if the user entered something
     if query:
         movies = linear_search(movies, query)
 
@@ -81,6 +83,7 @@ def book(movie_id):
                     message="Movie not found.",
                     status="error"), 404
 
+    # get the showtimes for the movie
     shows = connection.execute(
         "SELECT * FROM shows WHERE movie_id = ? ORDER BY show_time",
         (movie_id,)
@@ -109,6 +112,8 @@ def seats(show_id):
     seats = connection.execute(
         "SELECT * FROM seats ORDER BY row_letter, seat_number"
     ).fetchall()
+
+    # find seats already booked for that screening
     booked = connection.execute(
         "SELECT seat_id FROM bookings WHERE show_id = ?",
         (show_id,)
@@ -116,6 +121,7 @@ def seats(show_id):
 
     booked_seats = []
 
+    # count how many seats are booked
     booked_count = connection.execute(
         "SELECT COUNT(*) FROM bookings WHERE show_id = ?",
         (show_id,)
@@ -138,6 +144,7 @@ def confirm():
     customer_name = request.form.get("customer_name", "").strip()
     show_id = request.form.get("show_id", type=int)
     seat_ids = request.form.get("seat_ids", "")
+    # use one reference for all selected seats
     booking_reference = generate_reference()
 
     if not valid_name(customer_name):
@@ -155,6 +162,7 @@ def confirm():
                        message="Invalid screening.",
                        status="error")
 
+    # convert seat IDs into a list
     seat_ids = seat_ids.split(",")
 
     connection = sqlite3.connect("cinema.db")
@@ -162,6 +170,7 @@ def confirm():
     connection.execute("PRAGMA foreign_keys = ON")
 
     try:
+        # save each selected seat separately
         for seat_id in seat_ids:
             connection.execute(
                 "INSERT INTO bookings (customer_name, show_id, seat_id, booking_reference) VALUES (?, ?, ?, ?)",
@@ -188,6 +197,7 @@ def confirm():
         connection.commit()
 
     except sqlite3.IntegrityError:
+        # undo the booking if a seat is unavailable
         connection.rollback()
         return render_template("message.html",
                        message="One of the selected seats is unavailable or invalid",
@@ -249,7 +259,7 @@ def cancel():
                        status="error")
 
     connection = sqlite3.connect("cinema.db")
-
+    # remove all seats belonging to this reservation
     result = connection.execute(
         "DELETE FROM bookings WHERE booking_reference = ?",
         (reference,)

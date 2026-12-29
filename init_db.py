@@ -8,6 +8,7 @@ def initialize_database():
     with open("schema.sql", encoding="utf-8") as file:
         connection.executescript(file.read())
 
+    # only add movies if the table is empty
     movie_count = connection.execute(
         "SELECT COUNT(*) FROM movies"
     ).fetchone()[0]
@@ -34,6 +35,7 @@ def initialize_database():
     if show_count == 0:
         times = ["15:00", "18:00", "21:00"]
 
+        # add 3 showtimes for each movie
         for movie_id in range(1, 7):
             for time in times:
                 connection.execute(
@@ -48,6 +50,7 @@ def initialize_database():
     if seat_count == 0:
         rows = ["A", "B", "C", "D", "E"]
 
+        # create 5 rows with 8 seats each
         for row in rows:
             for number in range(1, 9):
                 connection.execute(
