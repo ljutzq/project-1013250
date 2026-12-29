@@ -241,6 +241,28 @@ footer {
     font-size: 14px;
 }
 
+.currently-showing {
+    text-align: center;
+    margin-top: 40px;
+}
+
+.view-movies {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.view-movies a {
+    background-color: #e50914;
+    color: white;
+    padding: 12px 20px;
+    text-decoration: none;
+    border-radius: 5px;
+}
+
+.view-movies a:hover {
+    background-color: darkred;
+}
+
 @media (max-width: 600px) {
 
     nav a {
