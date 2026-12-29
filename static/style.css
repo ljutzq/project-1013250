@@ -3,6 +3,9 @@ body {
     color: white;
     font-family: Arial, sans-serif;
     margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
 }
 
 h1 {
@@ -237,7 +240,7 @@ footer {
     color: #aaaaaa;
     text-align: center;
     padding: 15px;
-    margin-top: 50px;
+    margin-top: auto;
     font-size: 14px;
 }
 
