@@ -2,8 +2,10 @@ from multiprocessing.dummy import connection
 import sqlite3
 from flask import Flask, render_template, request 
 from helpers import linear_search, generate_reference, valid_name
+from init_db import initialize_database
 
 app = Flask(__name__)
+initialize_database()
 
 @app.route("/")
 def index():
