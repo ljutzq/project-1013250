@@ -1,0 +1,30 @@
+{% extends "layout.html" %}
+
+{% block content %}
+
+<h1>{{ movie.title }}</h1>
+
+<div class="booking-info">
+
+    <img src="/static/images/{{ movie.poster }}"
+         alt="{{ movie.title }}">
+
+    <p>{{ movie.genre }} | {{ movie.duration }} min</p>
+
+    <h2>Select a Showtime</h2>
+
+    <div class="showtimes">
+
+    {% for show in shows %}
+
+    <form action="/seats/{{ show.id }}" method="get">
+        <button type="submit">{{ show.show_time }}</button>
+    </form>
+
+    {% endfor %}
+
+</div>
+
+</div>
+
+{% endblock %}

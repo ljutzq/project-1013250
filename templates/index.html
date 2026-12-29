@@ -1,0 +1,35 @@
+{% extends "layout.html" %}
+
+{% block content %}
+
+<h1>OFFSCREEN</h1>
+
+<p>Welcome to our cinema.</p>
+
+<h2 class="currently-showing">Currently Showing</h2>
+
+<div class="movie-grid">
+
+    {% for movie in movies %}
+
+        <div class="movie-card">
+
+            <img src="/static/images/{{ movie.poster }}" alt="{{ movie.title }}">
+
+            <h2>{{ movie.title }}</h2>
+
+            <form action="/book/{{ movie.id }}" method="get">
+                <button type="submit">Book Now</button>
+            </form>
+
+        </div>
+
+    {% endfor %}
+
+</div>
+
+<div class="view-movies">
+    <a href="/movies">View All Movies</a>
+</div>
+
+{% endblock %}

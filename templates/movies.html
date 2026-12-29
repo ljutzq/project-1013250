@@ -1,0 +1,41 @@
+{% extends "layout.html" %}
+
+{% block content %}
+
+<h1>Now Showing</h1>
+
+<form action="/movies" method="get" class="search-form">
+
+    <input type="text" name="search" placeholder="Search movies...">
+
+    <button type="submit">Search</button>
+
+</form>
+
+{% if not movies %}
+    <p>No movies found.</p>
+{% endif %}
+
+<div class="movie-grid">
+
+    {% for movie in movies %}
+
+    <div class="movie-card">
+
+        <img src="/static/images/{{ movie.poster }}" alt="{{ movie.title }}">
+
+        <h2>{{ movie.title }}</h2>
+
+        <p>{{ movie.genre }} | {{ movie.duration }} min</p>
+
+        <form action="/book/{{ movie.id }}" method="get">
+            <button type="submit">Book Now</button>
+        </form>
+
+    </div>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}

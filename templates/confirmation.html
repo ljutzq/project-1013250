@@ -1,0 +1,27 @@
+{% extends "layout.html" %}
+
+{% block content %}
+
+<div class="confirmation">
+
+    <h1>Booking Confirmed!</h1>
+
+    <p>Customer: {{ customer_name }}</p>
+
+    <p>Movie: {{ show.title }}</p>
+
+    <p>Date: {{ show.show_date }}</p>
+
+    <p>Time: {{ show.show_time }}</p>
+
+    <p>Seats: {{ seat_names | join(", ") }}</p>
+
+    <p>Total price: {{ total_price }} MKD</p>
+
+    <p>Booking Reference: <strong>{{ booking_reference }}</strong></p>
+
+    <a href="/">Return to Home</a>
+
+</div>
+
+{% endblock %}

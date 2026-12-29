@@ -1,0 +1,284 @@
+body {
+    background-color: #121212;
+    color: white;
+    font-family: Arial, sans-serif;
+    margin: 0;
+}
+
+h1 {
+    color: #e50914;
+    text-align: center;
+}
+
+p {
+    text-align: center;
+}
+nav {
+    background-color: #222222;
+    padding: 15px;
+    text-align: center;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 15px;
+}
+
+nav a:hover {
+    color: red;
+}
+.movie-card {
+    background-color: #222222;
+    width: 220px;
+    padding: 15px;
+    margin: 0;
+    text-align: center;
+    border-radius: 8px;
+}
+
+.movie-card img {
+    width: 100%;
+    border-radius: 5px;
+}
+
+.movie-card button {
+    background-color: #e50914;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.movie-card button:hover {
+    background-color: darkred;
+}
+.movie-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, 250px);
+    max-width: 810px;
+    justify-content: center;
+    gap: 30px;
+    margin: 40px auto;
+}
+.movie-card h2 {
+    min-height: 56px;
+}
+
+.booking-info {
+    text-align: center;
+}
+
+.booking-info img {
+    width: 200px;
+    border-radius: 5px;
+}
+
+.booking-info h2 {
+    color: white;
+    margin-top: 30px;
+}
+
+.showtimes button {
+    background-color: #e50914;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    margin: 10px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.showtimes button:hover {
+    background-color: darkred;
+}
+
+.showtimes form {
+    display: inline-block;
+}
+
+.screen {
+    background-color: white;
+    color: black;
+    width: 400px;
+    margin: 30px auto;
+    padding: 10px;
+    text-align: center;
+}
+
+.seat-grid {
+    display: grid;
+    grid-template-columns: repeat(8, 45px);
+    gap: 10px;
+    justify-content: center;
+}
+
+.seat {
+    width: 45px;
+    height: 45px;
+    background-color: gray;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.seat:hover {
+    background-color: darkgray;
+}   
+
+.seat.selected {
+    background-color: green;
+}
+
+.booking-summary {
+    margin-top: 30px;
+    text-align: center;
+    font-size: 18px;
+}
+
+.booking-summary span {
+    font-weight: bold;
+    color: #4caf50;
+}
+
+.booking-form {
+    text-align: center;
+    margin-top: 25px;
+}
+
+.booking-form input {
+    padding: 10px;
+    border-radius: 5px;
+    border: none;
+}
+
+.booking-form button {
+    background-color: #e50914;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.booking-form button:hover {
+    background-color: darkred;
+}
+
+.seat.booked {
+    background-color: #e50914;
+    cursor: not-allowed;
+}
+
+.confirmation {
+    background-color: #222222;
+    width: 400px;
+    margin: 60px auto;
+    padding: 30px;
+    text-align: center;
+    border-radius: 10px;
+}
+
+.confirmation h1 {
+    color: #4caf50;
+}
+
+.confirmation a {
+    display: inline-block;
+    background-color: #e50914;
+    color: white;
+    padding: 12px 20px;
+    text-decoration: none;
+    border-radius: 5px;
+    margin-top: 15px;
+}
+
+.confirmation a:hover {
+    background-color: darkred;
+}
+
+.search-form {
+    text-align: center;
+    margin: 25px;
+}
+
+.search-form input {
+    padding: 10px;
+    width: 250px;
+    border: none;
+    border-radius: 5px;
+}
+
+.search-form button {
+    background-color: #e50914;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.search-form button:hover {
+    background-color: darkred;
+}
+
+.confirmation .success {
+    color: #4caf50;
+}
+
+.confirmation .error {
+    color: #e50914;
+}
+
+footer {
+    background-color: #222222;
+    color: #aaaaaa;
+    text-align: center;
+    padding: 15px;
+    margin-top: 50px;
+    font-size: 14px;
+}
+
+@media (max-width: 600px) {
+
+    nav a {
+        margin: 8px;
+        font-size: 14px;
+    }
+
+    .movie-grid {
+        grid-template-columns: 250px;
+    }
+
+    .seat-grid {
+        grid-template-columns: repeat(8, 9vw);
+        gap: 2vw;
+    }
+
+    .seat {
+        width: 9vw;
+        height: 9vw;
+        font-size: 12px;
+    }
+
+    .screen {
+        width: 80%;
+    }
+
+    .confirmation {
+        width: 85%;
+        padding: 15px;
+        overflow-wrap: anywhere;
+    }
+
+    .search-form input {
+        width: 75%;
+        margin-bottom: 10px;
+    }
+
+    .booking-form button {
+        margin-top: 10px;
+    }
+}

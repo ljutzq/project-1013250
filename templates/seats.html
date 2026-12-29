@@ -1,0 +1,56 @@
+{% extends "layout.html" %}
+
+{% block content %}
+
+<h1>Select Your Seat</h1>
+
+<div class="screen">SCREEN</div>
+
+<p>Available seats: {{ available_seats }} / {{ seats | length }}</p>
+
+<div class="seat-grid">
+
+    {% for seat in seats %}
+
+    {% if seat.id in booked_seats %}
+
+        <button class="seat booked" disabled>
+            {{ seat.row_letter }}{{ seat.seat_number }}
+        </button>
+
+    {% else %}
+
+        <button class="seat" data-id="{{ seat.id }}">
+            {{ seat.row_letter }}{{ seat.seat_number }}
+        </button>
+
+    {% endif %}
+
+{% endfor %}
+
+</div>
+
+<div class="booking-summary">
+
+    <p>Selected seats: <span id="selected-seats">None</span></p>
+
+    <p>Total price: <span id="total-price">0</span> MKD</p>
+
+</div>
+
+<form action="/confirm" method="post" class="booking-form">
+
+    <input type="text" name="customer_name"
+           placeholder="Enter your name" required>
+
+    <input type="hidden" name="show_id" value="{{ show_id }}">
+
+    <input type="hidden" name="seat_ids" id="seat-ids">
+
+    <button type="submit">Confirm Booking</button>
+
+</form>
+
+<script src="/static/script.js"></script>
+
+{% endblock %}
