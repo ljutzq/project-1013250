@@ -263,6 +263,27 @@ footer {
     background-color: darkred;
 }
 
+.legend {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.legend span {
+    margin: 10px;
+}
+
+.legend .available {
+    color: lightgray;
+}
+
+.legend .selected {
+    color: lightgreen;
+}
+
+.legend .booked {
+    color: red;
+}
+
 @media (max-width: 600px) {
 
     nav a {
