@@ -75,6 +75,12 @@ def book(movie_id):
         (movie_id,)
     ).fetchone()
 
+    if movie is None:
+        connection.close()
+        return render_template("message.html",
+                    message="Movie not found.",
+                    status="error"), 404
+
     shows = connection.execute(
         "SELECT * FROM shows WHERE movie_id = ? ORDER BY show_time",
         (movie_id,)
@@ -88,6 +94,17 @@ def book(movie_id):
 def seats(show_id):
     connection = sqlite3.connect("cinema.db")
     connection.row_factory = sqlite3.Row
+
+    show = connection.execute(
+        "SELECT id FROM shows WHERE id = ?",
+        (show_id,)
+    ).fetchone()
+
+    if show is None:
+        connection.close()
+        return render_template("message.html",
+                               message="Screening not found.",
+                               status="error"), 404
 
     seats = connection.execute(
         "SELECT * FROM seats ORDER BY row_letter, seat_number"
